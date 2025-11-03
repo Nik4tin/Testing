@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      border: 2px solid #1565c0;
+      border-radius: 12px;
+      padding: 20px;
+      width: 360px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #1565c0;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      box-sizing: border-box;
+      border: 1px solid #90caf9;
+      border-radius: 4px;
+    }
+    button {
+      background: #1565c0;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #1976d2;
+    }
+    .result {
+      margin-top: 15px;
+      background: #e3f2fd;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #bbdefb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Grade Calculator</h2>
+    <form action="/calculate" method="post">
+      <label>First Name:</label>
+      <input type="text" name="first" required>
+
+      <label>Last Name:</label>
+      <input type="text" name="last" required>
+
+      <label>Science:</label>
+      <input type="number" name="science" required>
+
+      <label>Math:</label>
+      <input type="number" name="math" required>
+
+      <label>English:</label>
+      <input type="number" name="english" required>
+
+      <label>Filipino:</label>
+      <input type="number" name="filipino" required>
+
+      <label>ICT:</label>
+      <input type="number" name="ict" required>
+
+      <label>PE:</label>
+      <input type="number" name="pe" required>
+
+      <button type="submit">Calculate GWA</button>
+    </form>
+
+    {% if name %}
+    <div class="result">
+      <p><b>Name:</b> {{ name }}</p>
+      <p><b>Science:</b> {{ science }}</p>
+      <p><b>Math:</b> {{ math }}</p>
+      <p><b>English:</b> {{ english }}</p>
+      <p><b>Filipino:</b> {{ filipino }}</p>
+      <p><b>ICT:</b> {{ ict }}</p>
+      <p><b>PE:</b> {{ pe }}</p>
+      <p><b>Your General Weighted Average:</b> {{ gwa }}</p>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
